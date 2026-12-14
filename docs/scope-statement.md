@@ -1,60 +1,82 @@
-# Scope Statement: Farming State Machine Demo
+# Scope Statement: Little People State Machine Demo
 
 ## Objective
 
-Demonstrate how state machines can control game behavior in a variety of situations while keeping the code clean and easy to understand.
+Demonstrate how finite state machines can drive character AI in a variety of situations, such as movement, needs, mood and interaction, while keeping the code clean and easy to understand.
 
 ## Deliverables
 
 - Unity project (C#) in a GitHub repository
-- Scope statement and work breakdown structure (WBS) in `docs/`
+- Scope statement, work breakdown structure (WBS) and state machine diagrams in `docs/`
+- README with state diagrams and a link to the web build
 - Playable web build hosted on itch.io
+
+## Development Approach
+
+Work is done in short Scrum-style sprints, easiest features first. Each sprint ends with a working build, so there is always something to show.
 
 ## In Scope
 
-- A small grid of farm tiles
-- Tilling, planting, watering and harvesting
-- A “sleep” action that advances the day
-- Free third-party art and sound effects
-- An on-screen view of each tile’s current state
-- Four state machines:
+- A 2D scene with several small characters shown as placeholder shapes
+- Characters wander the screen and pause to idle
+- Characters greet each other on contact, with a short cooldown
+- The environment spawns random food and toys
+- Eating: touching food makes a character pick it up and eat it, raising its fullness. It will not eat again until it is hungry.
+- Playing: touching a toy makes a character stay still and play for a while
+- Mood: characters are Calm or Angry
+- Hunger: fullness drains over time and is tracked as a number, not a state. Hungry characters seek out food, and a timer delays the change from hungry to angry.
+- Anger spreads through angry greetings. A full character resists it better and may calm an angry character.
+- Angry characters seek out playing characters. Playing calms them, and a character with a toy cannot be angry.
+- Behavior values (timers, chances, speeds) exposed in the Unity Inspector
+- An on-screen view of each character's current state
+
+### State machines
 
 | State machine | States |
 |---|---|
-| Soil | Untilled, Tilled, Planted |
-| Crop | Seed, Sprout, Growing, Ripe, Harvested |
-| Player | Idle, Walking, Using Tool |
-| Game | Title, Playing, Paused |
+| Action | Wander, Idle, Greet, Seek Food, Eat, Play, Seek Player |
+| Mood | Calm, Angry |
+
+Priority when choosing an action: seek food if hungry and food is available, then seek a playing character if angry, otherwise wander.
 
 ## Out of Scope
 
+- Player interaction with the characters (backlog)
+- Art and sound effects (backlog); placeholder shapes are used for now
 - Inventory, money and shops
-- Non-player characters (NPCs)
 - Saving and loading
 - Seasons and weather
-- Creating original art or audio
+
+## Backlog
+
+Planned for a later update, after the core state machines work:
+
+- Player interaction with the characters
+- Free third-party art and sound effects replacing the placeholder shapes. Licenses must allow use in the web build, and any files committed to the public repository must allow redistribution. Sources are credited in the README.
 
 ## Constraints
 
-- Target completion: December 31, 2026
+- Target completion: December 31, 2026, for the first two sprints (a character that wanders and idles, and characters that greet each other). The remaining sprints follow as time allows.
 - Development time: at most one hour a day, a few days a week
 - Tools: Unity, C# and GitHub
-- Asset licenses must allow use in the web build, and any files committed to the public repository must allow redistribution
 
 ## Assumptions
 
-- Reviewers play in a desktop browser with a keyboard and mouse.
-- Watering lasts one day. An unwatered crop does not grow, but it does not wither.
+- Reviewers play in a desktop browser.
+- Characters need no art or sound to show the state machine behavior, so both are deferred to the backlog.
 
 ## Priorities
 
-Soil, crops and the web build come first, and art and sound are added once that core loop works. If time runs short, the game state machine is dropped first, and then the player state machine is simplified.
+A working, easy-to-read state machine comes first. If time runs short, later sprints are dropped rather than rushed, starting with spreading moods.
 
 ## Acceptance Criteria
 
-- A player can till, plant, water, sleep and harvest a crop from start to finish.
-- A crop advances one stage only if it was watered before the player sleeps.
-- The web build on itch.io completes this loop with no crashes, errors or blocking bugs.
-- Each tile’s current state is visible on screen.
-- Tilling, planting, watering and harvesting each play a sound effect.
-- The README credits all art and sound sources.
+- A character switches between Wander and Idle through a state machine.
+- Characters greet each other on contact, and the greeting cooldown prevents endless repeats.
+- A hungry character seeks food, eats it and does not eat again until hungry.
+- A character that touches a toy stays still, plays and cannot be angry while playing.
+- A hungry character turns angry only after the timer runs out.
+- Anger spreads through greetings, and full characters resist it better.
+- Angry characters seek out playing characters and calm down.
+- The itch.io web build runs these behaviors with no crashes, errors or blocking bugs.
+- Each character's current state is visible on screen.
