@@ -13,7 +13,8 @@ public class CharacterBrain : MonoBehaviour
 
     void Start()
     {
-        timeLeft = Random.Range(2f, 5f);
+        sprite = GetComponent<SpriteRenderer>();
+        ChangeState(CharacterState.Idle);
     }
 
     void Update()
@@ -25,16 +26,35 @@ public class CharacterBrain : MonoBehaviour
             switch (currentState)
             {
                 case CharacterState.Idle:
-                    currentState = CharacterState.Wander;
+                    ChangeState(CharacterState.Wander);
                     Debug.Log("Wandering");
                     break;
                 case CharacterState.Wander:
-                    currentState = CharacterState.Idle;
+                    ChangeState(CharacterState.Idle);
                     Debug.Log("Idling");
                     break;
             }
-
-            timeLeft = Random.Range(2f, 5f);
         }
     }
+    
+    SpriteRenderer sprite;
+
+    void ChangeState(CharacterState newState)
+    {
+        currentState = newState;
+        timeLeft = Random.Range(2f, 5f);
+
+        switch (newState)
+        {
+            case CharacterState.Idle:
+                sprite.color = Color.blue;
+                Debug.Log("Blue");
+                break;
+            case CharacterState.Wander:
+                sprite.color = Color.yellow;
+                Debug.Log("Yellow");
+                break;
+        }
+    }
+    
 }
