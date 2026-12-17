@@ -2,14 +2,20 @@ using UnityEngine;
 
 public class CharacterBrain : MonoBehaviour
 {
+    // ===== States =====
+
     enum CharacterState{
         Idle,
         Wander,
     }
 
-    CharacterState currentState = CharacterState.Idle;
+    // ===== Variables =====
 
+    CharacterState currentState = CharacterState.Idle;
+    SpriteRenderer sprite;
     float timeLeft;
+
+    // ===== Unity Methods =====
 
     void Start()
     {
@@ -20,6 +26,8 @@ public class CharacterBrain : MonoBehaviour
     void Update()
     {
         timeLeft -= Time.deltaTime;
+
+        // ===== Transitions =====
 
         if (timeLeft <= 0)
         {
@@ -36,14 +44,15 @@ public class CharacterBrain : MonoBehaviour
             }
         }
     }
-    
-    SpriteRenderer sprite;
+
+    // ===== State Changes =====
 
     void ChangeState(CharacterState newState)
     {
         currentState = newState;
         timeLeft = Random.Range(2f, 5f);
 
+        // One-time setup when entering a state
         switch (newState)
         {
             case CharacterState.Idle:
@@ -56,5 +65,4 @@ public class CharacterBrain : MonoBehaviour
                 break;
         }
     }
-    
 }
